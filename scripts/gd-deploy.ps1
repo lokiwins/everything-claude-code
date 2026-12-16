@@ -17,7 +17,7 @@ $ErrorActionPreference = 'Stop'
 $Repo = Split-Path -Parent $PSScriptRoot
 $Keep = Join-Path $Repo 'gd-keep.md'
 $BackupDir = Join-Path $env:USERPROFILE '.claude-backups'
-$DeployDirs = @('agents', 'commands', 'skills', 'rules', 'hooks', 'scripts')
+$DeployDirs = @('agents', 'commands', 'skills', 'rules', 'scripts')  # hooks are not deployed: the user declined them
 
 if (-not (Test-Path $Keep)) {
     throw "missing $Keep"

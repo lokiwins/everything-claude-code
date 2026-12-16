@@ -121,7 +121,10 @@ The host machine pays the server cost on top of rendering its own game. In an op
 - Use net dormancy for actors that rarely change (chests, doors, loot on the ground).
 - Do not replicate what clients can derive locally (cosmetic animation state, ambient life).
 - `UCharacterMovementComponent` already predicts and corrects movement; build on it rather
-  than replicating transforms by hand.
+  than replicating transforms by hand. It is the default until an ADR says otherwise:
+  Mover is still Experimental (and its network format changed in 5.9), and Iris replication
+  needs an ADR and a soak test before it is turned on.
+- Every player in a session must run the same build and engine version.
 - Profile with Network Insights and `stat net`.
 
 ### Sessions and Connecting Players
@@ -136,14 +139,16 @@ that handles discovery, NAT traversal and relays:
   invites, friends and relay through Steam's network.
 - Flow: host creates a session, friends find it or accept an invite, join the session, then
   `ClientTravel` to the host.
-- Check whether your engine version uses the newer Online Services plugins or the classic
-  Online Subsystem; Epic is moving between them and the APIs differ.
+- Whether to use the newer Online Services plugins or the classic Online Subsystem is
+  decided in the online-platform ADR, together with Steam vs EOS. Epic is moving between
+  them and the APIs differ.
+- Prove the relay fallback in a **packaged** build early. NAT behavior in PIE says nothing.
 
 ### Host Leaving
 
 Unreal has no built-in host migration. When the host quits, everyone disconnects. Design
-for it: save progress per player, return clients to the menu cleanly, and let them rejoin
-or host from their own save.
+for it: checkpoint each joiner's progress during the session (on level-up, loot pickup and
+leave), return clients to the menu cleanly, and let them rejoin or host from their own save.
 
 ## Examples
 
@@ -168,5 +173,5 @@ or host from their own save.
 ## Related Skills
 
 - `unreal-cpp-patterns` - gameplay architecture and GAS
-- `unreal-testing` - multiplayer testing with Gauntlet
+- `unreal-testing` - two-client replication smoke test and Gauntlet
 - `unreal-windows-build` - packaging builds to test on multiple PCs

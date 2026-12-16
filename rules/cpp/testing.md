@@ -11,6 +11,10 @@ paths:
 # C++ Testing
 
 > This file extends [common/testing.md](../common/testing.md) with C++ specific content.
+>
+> **Not for Unreal Engine projects.** If the repo has a `.uproject`, follow
+> [unreal/testing.md](../unreal/testing.md) instead: use Unreal's Automation Tests, and don't
+> add GoogleTest, CMake or a coverage gate.
 
 ## Framework
 

@@ -6,9 +6,9 @@ origin: ECC
 
 # Unreal Engine 5 C++ Patterns
 
-Patterns for gameplay code in Unreal Engine 5.x projects, aimed at an open-world action RPG
-with shooting and co-op. Most guidance applies to every 5.x release; confirm version-specific
-APIs against the docs for the engine version in the `.uproject`.
+Patterns for gameplay code in Unreal Engine 5 projects, aimed at a co-op action RPG with
+shooting and melee. The project pins **UE 5.9.x** (see the engine ADR). Confirm
+version-specific APIs against the docs for the engine version in the `.uproject`.
 
 ## When to Use
 
@@ -138,6 +138,25 @@ Use Enhanced Input: `UInputAction` assets per action, `UInputMappingContext` per
 (on foot, vehicle, menu). Bind in `SetupPlayerInputComponent` and add mapping contexts
 from the local player subsystem. Swap contexts instead of checking mode flags.
 
+### Framework Defaults (UE 5.9)
+
+These are the defaults until an ADR says otherwise. Check status against Epic's docs for the
+pinned engine version before you depend on anything marked Experimental.
+
+| Need | Default | Notes |
+|------|---------|-------|
+| Abilities, stats, talents | GAS | Talents grant abilities or apply `UGameplayEffect`s |
+| Character movement | `UCharacterMovementComponent` | Mover is Experimental. Adopt it only through an ADR |
+| Replication | Classic replication | Iris needs an ADR and a soak test before it's turned on |
+| Enemy AI | StateTree | Use Smart Objects for world interactions |
+| Menus, HUD, inventory, talents UI | Common UI | Gamepad and keyboard routing, input layers |
+| Modular content | Game Feature plugins | Weapons, enemy sets and modes ship as features |
+| Reference architecture | Lyra sample | Read it for patterns. Don't fork it wholesale |
+
+**Data-driven by default:** items, talents, XP curves and loot tables live in
+`UPrimaryDataAsset`s, DataTables and curve assets keyed by GameplayTags. Code reads tuning
+values and never hardcodes them. Load them through the Asset Manager with soft references.
+
 ### Open World
 
 - World Partition for streaming, with Data Layers for world states and HLODs for distance.
@@ -184,4 +203,5 @@ void AGameCharacter::EquipDefaultWeapon()
 - `unreal-multiplayer` - replication and co-op sessions
 - `unreal-windows-build` - building, packaging and source control on Windows
 - `unreal-testing` - Automation and Functional tests
+- `unreal-editor-mcp` - driving the editor from an agent: assets, PIE, tests
 - `cpp-coding-standards` - general C++ guidance; Unreal rules override it inside a project

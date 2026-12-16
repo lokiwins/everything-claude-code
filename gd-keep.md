@@ -13,13 +13,14 @@ Pre-ticked = my suggestion. Save the file and tell Claude when done.
 - [x] `unreal-windows-build` (skill) — Visual Studio/Rider toolchain, UBT and RunUAT, Live Coding, Win64 packaging, Git LFS
 - [x] `unreal-testing` (skill) — Automation Tests, Functional Tests, Gauntlet, headless test runs from PowerShell
 - [x] `unreal-reviewer` (agent) — Unreal C++ review: GC safety, lifecycle, replication/RPC correctness, performance, Blueprint API stability
-- [x] `rules/unreal` (rule) — Epic conventions that override the generic C++ and global rules inside Unreal projects
+- [x] `rules/unreal` (rule) — Epic conventions plus security, code-review and testing overrides of the generic C++ and global rules inside Unreal projects
 - [x] `unreal-performance` (skill) — Unreal Insights, stat commands, frame and memory budgets, Nanite/Lumen/World Partition scalability
 - [x] `game-design-doc` (skill) — game design docs and feature specs (core loop, systems, progression, co-op rules) that feed /plan
 - [x] `unreal-build-resolver` (agent) — fixes UBT, MSVC, linker, cook and packaging errors on Windows
 - [x] `unreal-build` (cmd) — build the editor target and fix errors via unreal-build-resolver
 - [x] `unreal-review` (cmd) — review changed Unreal C++ via unreal-reviewer
 - [x] `unreal-test` (cmd) — write and run Automation Tests headless
+- [x] `unreal-editor-mcp` (skill) — drive the editor through Epic's Unreal MCP and Python: run tests and PIE, create assets, localhost-only security
 
 ## Core dev workflow: plan, test, review, ship
 
@@ -71,9 +72,9 @@ Pre-ticked = my suggestion. Save the file and tell Claude when done.
 - [x] `issue-review` (skill) — Review a GitHub issue the way /code-review reviews a PR. Fetches the issue with the gh CLI
 - [x] `issue-review` (cmd) — Review a GitHub issue the way /code-review reviews a PR — verify the report against the co
 - [x] `architecture-decision-records` (skill) — Capture architectural decisions as numbered ADR markdown files in docs/adr/ with context,
-- [x] `database-migrations` (skill) — Safe, reversible database migration patterns: forward-only production changes, expand-cont
-- [x] `deployment-patterns` (skill) — Deployment workflows, CI/CD pipeline patterns, Docker containerization, health checks, rol
-- [x] `docker-patterns` (skill) — Docker and Docker Compose patterns for local development, hardened CLI installer harnesses
+- [ ] `database-migrations` (skill) — Safe, reversible database migration patterns: forward-only production changes, expand-cont
+- [ ] `deployment-patterns` (skill) — Deployment workflows, CI/CD pipeline patterns, Docker containerization, health checks, rol
+- [ ] `docker-patterns` (skill) — Docker and Docker Compose patterns for local development, hardened CLI installer harnesses
 - [ ] `browser-qa` (skill) — Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome,
 - [ ] `click-path-audit` (skill) — Trace every user-facing button/touchpoint through its full state change sequence to find b
 - [x] `codebase-onboarding` (skill) — Analyze an unfamiliar codebase and generate a structured onboarding guide with architectur
@@ -445,6 +446,7 @@ Pre-ticked = my suggestion. Save the file and tell Claude when done.
 
 - [x] `rules/common` (rule)
 - [x] `rules/cpp` (rule)
+- [ ] `rules/cpp/hooks.md` (rule)
 - [ ] `rules/csharp` (rule)
 - [ ] `rules/dart` (rule)
 - [ ] `rules/fsharp` (rule)

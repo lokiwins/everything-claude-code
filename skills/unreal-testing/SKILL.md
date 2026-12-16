@@ -99,7 +99,7 @@ In the editor: **Tools > Session Frontend > Automation**, filter by `MyGame.`, r
 Headless from PowerShell:
 
 ```powershell
-$UE   = "C:\Program Files\Epic Games\UE_5.x"
+$UE   = "C:\Program Files\Epic Games\UE_5.9"
 $Proj = "D:\Projects\MyGame\MyGame.uproject"
 
 & "$UE\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "$Proj" `
@@ -125,8 +125,23 @@ $Proj = "D:\Projects\MyGame\MyGame.uproject"
 - Automated: Gauntlet launches a host and clients as separate processes from a packaged or
   editor build and runs scripted checks. Set it up once replication-heavy features exist.
 
+### Two-Client Replication Smoke Test
+
+Most listen-server bugs hide here. Run it for any change to inventory, loot or XP:
+
+1. PIE with 2 players, Net Mode **Play As Listen Server**. Turn on network emulation with
+   the "Average" or "Bad" profile.
+2. From the **client** window: pick up loot, equip it, drop it, use a consumable.
+3. Kill an enemy as the client. Both windows must show the same XP and level.
+4. Have the client leave and rejoin. Its inventory and XP must survive, from its own save.
+5. Watch the log for `LogNet` warnings and for ensure or check failures.
+
+Automate steps 2 to 4 as a Functional Test in a test map when they stabilize. Unreal MCP can
+start PIE and run the automation tests for an agent (see `unreal-editor-mcp`).
+
 ## Related Skills
 
 - `unreal-cpp-patterns` - structuring code so it can be tested
 - `unreal-multiplayer` - what to verify in networked tests
 - `unreal-windows-build` - building before running tests
+- `unreal-editor-mcp` - running tests and PIE from an agent

@@ -37,13 +37,13 @@ failures.
 
 ### Paths
 
-Launcher installs live at `C:\Program Files\Epic Games\UE_5.x\`. Below, `$UE` means that
+Launcher installs live at `C:\Program Files\Epic Games\UE_5.9\` (the project pins 5.9.x). Below, `$UE` means that
 folder and `$Proj` means the full path to `MyGame.uproject`.
 
 ### Building From the Command Line (PowerShell)
 
 ```powershell
-$UE   = "C:\Program Files\Epic Games\UE_5.x"
+$UE   = "C:\Program Files\Epic Games\UE_5.9"
 $Proj = "D:\Projects\MyGame\MyGame.uproject"
 
 # Build the editor target (what you need before opening the editor after C++ changes)

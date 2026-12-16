@@ -113,7 +113,7 @@ Map intent + scope + tech stack (from Phase 0) to specific ECC components.
 | Testing | /tdd, /unreal-test | tdd-workflow, unreal-testing | tdd-guide |
 | Review | /code-review | security-review | code-reviewer, security-reviewer |
 | Documentation | /update-docs, /update-codemaps | — | doc-updater |
-| Infrastructure | /plan, /verify | docker-patterns, deployment-patterns, database-migrations | architect |
+| Infrastructure / builds | /plan, /unreal-build, /verify | unreal-windows-build | architect, unreal-build-resolver |
 | Design (MEDIUM-HIGH) | /plan | — | planner, architect |
 | Design (EPIC) | — | blueprint (invoke as skill) | planner, architect |
 
@@ -121,9 +121,9 @@ Map intent + scope + tech stack (from Phase 0) to specific ECC components.
 
 | Tech Stack | Skills to Add | Agent |
 |------------|--------------|-------|
-| Unreal Engine 5 / C++ | unreal-cpp-patterns, unreal-multiplayer, unreal-testing, unreal-performance, unreal-windows-build, cpp-coding-standards | unreal-reviewer, unreal-build-resolver |
+| Unreal Engine 5 / C++ | unreal-cpp-patterns, unreal-multiplayer, unreal-testing, unreal-performance, unreal-windows-build, unreal-editor-mcp, cpp-coding-standards | unreal-reviewer, unreal-build-resolver |
 | Game design / specs | game-design-doc | planner |
-| Other | coding-standards, backend-patterns, docker-patterns, database-migrations | code-reviewer, database-reviewer |
+| Other | coding-standards, backend-patterns | code-reviewer |
 
 ### Phase 4: Missing Context Detection
 
