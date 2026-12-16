@@ -54,7 +54,7 @@ For complex tasks requiring deep reasoning:
 ## Build Troubleshooting
 
 If build fails:
-1. Use **build-error-resolver** agent
+1. Use **unreal-build-resolver** agent (`/unreal-build`), or `/build-fix` outside Unreal
 2. Analyze error messages
 3. Fix incrementally
 4. Verify after each fix

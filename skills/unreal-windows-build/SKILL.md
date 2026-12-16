@@ -141,4 +141,4 @@ Plugins/**/Intermediate/
 
 - `unreal-cpp-patterns` - code structure and modules
 - `unreal-testing` - running tests from the command line and in CI
-- `cpp-build-resolver` agent - general C++ compiler errors
+- `unreal-build-resolver` agent (`/unreal-build`) - compiler, linker, reflection and cook errors

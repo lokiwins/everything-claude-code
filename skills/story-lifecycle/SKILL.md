@@ -333,8 +333,8 @@ When decomposing:
    criteria into failing tests before writing implementation code
 6. Implement until the tests pass
 7. **Quality lane**: delegate review to the language-specific reviewer agent
-   (`python-reviewer`, `typescript-reviewer`, `go-reviewer`, `rust-reviewer`, … — detect
-   from project files; fall back to `code-reviewer`), then run `verification-loop`
+   (`unreal-reviewer` for Unreal C++ under `Source/` or `Plugins/`; fall back to
+   `code-reviewer`), then run `verification-loop`
    (build, lint, full test suite)
 8. Walk through each acceptance criterion and confirm it is met
 9. Set the story's status to `review` with `apply`, and hand off for merge (open a PR or

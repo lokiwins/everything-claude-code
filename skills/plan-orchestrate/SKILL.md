@@ -44,7 +44,7 @@ Every emitted command must carry its step's identity and scope. A command accept
 | `/orch-refine-code` | `<what to restructure>` |
 | `/plan` | `[feature description \| path/to/*.prd.md]` |
 
-**Everything else fails closed.** Commands whose documented arguments cannot carry plan scope — `/build-fix`, `/test-coverage`, `/update-docs` (no argument form at all), `/code-review` (only `[pr-number | pr-url | blank]`), `/security-scan` (`[path]` and format/severity flags only), `/loop-start` (`[pattern]` and `--mode` only) — are never emitted. A step that classifies to one of them is reported as:
+**Everything else fails closed.** Commands whose documented arguments cannot carry plan scope — `/build-fix`, `/unreal-test`, `/update-docs` (no argument form at all), `/code-review` (only `[pr-number | pr-url | blank]`), `/security-scan` (`[path]` and format/severity flags only), `/loop-start` (`[pattern]` and `--mode` only) — are never emitted. A step that classifies to one of them is reported as:
 
 ```
 BLOCKED — /<command> cannot carry plan scope; run manually if wanted: <exact documented command form>
@@ -74,7 +74,7 @@ Classify each step by its primary tag and map it to the command below. "Carried"
 |---|---|---|---|---|
 | `build` | build, compile, lint, CI, or build-failure context | `/build-fix` | fails closed | Fix build/type/lint/CI errors. Use the `build used as a feature verb` special-case override for feature-creation phrasing such as 'Build a new authentication API'. |
 | `fix` | fix, bug, broken, defect, repair, regression | `/orch-fix-defect` | carried | Existing behavior is wrong. |
-| `test` | test, coverage, e2e, integration | `/test-coverage` | fails closed | Add or analyze tests; the command takes no step-scoped argument. |
+| `test` | test, coverage, e2e, integration | `/unreal-test` | fails closed | Add or analyze tests; the command takes no step-scoped argument. |
 | `db` | schema, migration, index, SQL, Postgres, alembic, sqlmodel | `/orch-add-feature` | carried | New schema/migration is a net-new capability in the current codebase; note the schema concern in the task description. |
 | `migration` | migrate, upgrade, rewrite, port | `/orch-change-feature` | carried | Replacing one implementation with another; if behavior must stay identical, classify as `refactor`. |
 | `change` | change, alter, tweak, modify, behavior | `/orch-change-feature` | carried | Existing working behavior should behave differently. |
@@ -107,7 +107,7 @@ Tag resolution rules:
    13. `loop`
 3. **Special-case overrides** (override the numeric precedence for the stated pairs):
    - `impl` + `security`: primary is `impl`. The command is `/orch-add-feature`; carry the security concern in the task description so the command's own pipeline can weigh it. This prevents net-new feature work from being reduced to a scan.
-   - `impl` + `test`: if a step matches both `impl` and `test` and explicitly creates a concrete deliverable (for example, "Implement the parser and add integration tests"), primary is `impl` → `/orch-add-feature` with the test criteria carried in the task description. If the step only adds tests to an existing deliverable (for example, "Add tests for the parser"), primary is `test` → `/test-coverage`, which fails closed.
+   - `impl` + `test`: if a step matches both `impl` and `test` and explicitly creates a concrete deliverable (for example, "Implement the parser and add integration tests"), primary is `impl` → `/orch-add-feature` with the test criteria carried in the task description. If the step only adds tests to an existing deliverable (for example, "Add tests for the parser"), primary is `test` → `/unreal-test`, which fails closed.
    - `review` + `security`: if the audited object is a security control (encryption, auth, secrets, PII, OWASP) and the step does **not** also express an explicit `impl` or `fix` intent, primary is `security`; otherwise primary is `review`.
    - `build` used as a feature verb: if a step matches the `build` tag but does **not** contain an explicit `fix`/`defect`/`repair` marker (`fix`, `bug`, `broken`, `defect`, `repair`, `regression`) and does **not** contain an explicit build-failure word (`failure`, `error`, `fails`, `failing`, `broken`), and does contain a feature-intent marker (`new`, `feature`, `page`, `component`, `ui`, `api`, `service`, `endpoint`) or an `impl` trigger word (`implement`, `add`, `create`), then primary is `impl` and the command is `/orch-add-feature`. This covers feature-creation phrasing such as "Build a new authentication API" and "Create a new lint rule". The terms `compile`, `lint`, and `CI` still route to `build` when a failure or negative context is present (`compile error`, `CI is broken`, `lint failure`), but they do not block the feature-verb override on their own.
 4. **Override tie-breaks**: when more than one special-case override applies, resolve them in this order:
@@ -115,7 +115,7 @@ Tag resolution rules:
    - An explicit `fix`/`defect`/`repair` marker takes precedence over the `build used as feature verb` override.
 5. **Command rationale**: write a one-line rationale when a secondary tag meaningfully changes risk or intent (for example, an `impl,security` step emits `/orch-add-feature` and the rationale notes the security criteria carried in the task description).
 6. **Zero-tag steps**: fail closed — `BLOCKED — no tag matched; classify the step manually (a plain review would be /code-review, run manually)`.
-7. **Step with an explicit agent name**: if the plan text names an agent (for example, `tdd-guide`), map the step to the command that exercises that kind of work. For example, a step that says "add tests with tdd-guide" is a `test` step; a step that says "run python-reviewer over auth" is a `review` step. Do not emit raw agent names as commands — the catalogue above is the authoritative command surface.
+7. **Step with an explicit agent name**: if the plan text names an agent (for example, `tdd-guide`), map the step to the command that exercises that kind of work. For example, a step that says "add tests with tdd-guide" is a `test` step; a step that says "run unreal-reviewer over the inventory component" is a `review` step. Do not emit raw agent names as commands — the catalogue above is the authoritative command surface.
 
 ## How It Works
 
@@ -163,7 +163,7 @@ Emit Markdown:
 | # | Title | Tags | Command | Status |
 |---|---|---|---|---|
 | 1 | ... | impl, security | `/orch-add-feature` | emitted |
-| 2 | ... | test | `/test-coverage` | BLOCKED — cannot carry plan scope |
+| 2 | ... | test | `/unreal-test` | BLOCKED — cannot carry plan scope |
 | ... | | | | |
 
 ---
@@ -185,7 +185,7 @@ Emit Markdown:
 **Command rationale**: why this step's command cannot carry the plan step
 
 ```text
-BLOCKED — /test-coverage cannot carry plan scope; run manually if wanted: /test-coverage
+BLOCKED — /unreal-test cannot carry plan scope; run manually if wanted: /unreal-test
 ```
 ````
 
@@ -243,10 +243,10 @@ If a step reads "Fix the poller crash on empty NWS response", it is tagged `fix`
 
 ### Example 3 — Test step (fails closed)
 
-If a step reads "Add tests for the parser", it is tagged `test` and is **not** emitted — `/test-coverage` takes no step-scoped argument. The step block reads:
+If a step reads "Add tests for the parser", it is tagged `test` and is **not** emitted — `/unreal-test` takes no step-scoped argument. The step block reads:
 
 ```text
-BLOCKED — /test-coverage cannot carry plan scope; run manually if wanted: /test-coverage
+BLOCKED — /unreal-test cannot carry plan scope; run manually if wanted: /unreal-test
 ```
 
 and the step is excluded from the Batch execution block.

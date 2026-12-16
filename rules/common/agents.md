@@ -16,14 +16,12 @@ Agent(subagent_type: "ecc:planner", prompt: "...")
 | ecc:tdd-guide | Test-driven development | New features, bug fixes |
 | ecc:code-reviewer | Code review | After writing code |
 | ecc:security-reviewer | Security analysis | Before commits |
-| ecc:build-error-resolver | Fix build errors | When build fails |
-| ecc:e2e-runner | E2E testing | Critical user flows |
+| ecc:unreal-build-resolver | Fix Unreal build, link, reflection and cook errors | When a UE build or package fails |
 | ecc:refactor-cleaner | Dead code cleanup | Code maintenance |
 | ecc:doc-updater | Documentation | Updating docs |
-| ecc:rust-reviewer | Rust code review | Rust projects |
-| ecc:harmonyos-app-resolver | HarmonyOS app development | HarmonyOS/ArkTS projects |
+| ecc:unreal-reviewer | Unreal C++ review | Any change under Source/ or Plugins/ |
 
-For the full roster of 69 agents, see `/ecc:ecc-guide`.
+For the full roster of installed agents, see `/ecc-guide`.
 
 ## Immediate Agent Usage
 

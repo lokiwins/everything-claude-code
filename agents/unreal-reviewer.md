@@ -1,6 +1,6 @@
 ---
 name: unreal-reviewer
-description: Expert Unreal Engine 5 C++ reviewer for gameplay code - garbage collection safety, reflection macros, lifecycle overrides, listen-server replication and RPC correctness, Tick and asset-loading performance, and Blueprint API stability. Use for all C++ changes under an Unreal project's Source/ or Plugins/ folders. MUST BE USED for Unreal Engine projects instead of cpp-reviewer.
+description: Expert Unreal Engine 5 C++ reviewer for gameplay code - garbage collection safety, reflection macros, lifecycle overrides, listen-server replication and RPC correctness, Tick and asset-loading performance, and Blueprint API stability. Use for all C++ changes under an Unreal project's Source/ or Plugins/ folders. MUST BE USED for Unreal Engine projects instead of the generic code-reviewer.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

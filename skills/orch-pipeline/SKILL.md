@@ -90,8 +90,8 @@ Everything between the gates flows without stopping.
 |-------|---------|----------------------|
 | Intake / understand | `code-explorer` | trace existing paths before a tweak, fix, or refactor |
 | Plan | `planner` | `architect`, `code-architect` for structural calls |
-| Implement | `tdd-guide` (or `tdd-workflow` skill) | `build-error-resolver` / `/build-fix` on build breaks |
-| Review | `code-reviewer` / `/code-review` | language reviewer (`python-reviewer`, `typescript-reviewer`, …) |
+| Implement | `tdd-guide` (or `tdd-workflow` skill) | `unreal-build-resolver` / `/unreal-build` on build breaks (`/build-fix` outside Unreal) |
+| Review | `code-reviewer` / `/code-review` | `unreal-reviewer` / `/unreal-review` for Unreal C++ |
 | Security | `security-reviewer` | — |
 | MVP inner loop | `/gan-build "<brief>" --skip-planner` | drives `gan-generator` → `gan-evaluator`; tune `--max-iterations` / `--pass-threshold` |
 
