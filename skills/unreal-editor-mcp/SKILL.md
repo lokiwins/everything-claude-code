@@ -27,9 +27,13 @@ create or inspect assets.
   still **Experimental**, so expect its tool names and behavior to change between hotfixes.
 - Unreal Assistant (formerly Epic Developer Assistant) can connect Claude Code, Codex,
   Cursor or OpenCode to the editor.
-- **Check before relying on it:** look up the server's endpoint and port, and how to turn off
-  auto-start, in Epic's docs for the pinned engine version. A common report is
-  `http://127.0.0.1:8000/mcp`, but that hasn't been checked against Epic's docs.
+- Default endpoint: `http://127.0.0.1:8000/mcp`, over Streamable HTTP or SSE. It doesn't
+  support stdio. Change the port and path in Editor Preferences, or pass
+  `-ModelContextProtocolPort=<port>` when you launch the editor. The plugin ID is
+  `ModelContextProtocol`.
+- To turn off auto-start: Editor Preferences > Agentic Workflows > Model Context Protocol >
+  **Auto Start Server**. Start it by hand with `ModelContextProtocol.StartServer`.
+  `-ModelContextProtocolStartServer` forces it on.
   Docs: <https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor>
 
 ### Connecting Claude Code (Windows host)
@@ -39,20 +43,21 @@ create or inspect assets.
    with the endpoint from the docs:
 
    ```powershell
-   claude mcp add --transport http unreal http://127.0.0.1:<port>/mcp
+   claude mcp add --transport http unreal http://127.0.0.1:8000/mcp
    ```
 
 3. Allowlist only Epic's server. Don't add community Unreal MCP servers next to it.
 
 ### Security
 
-- The server has **no authentication**. Keep it bound to `127.0.0.1` and never to `0.0.0.0`
-  or a LAN interface.
+- The server has **no authentication**, only an Origin allow-list. Keep
+  `[HTTPServer.Listeners] DefaultBindAddress` at `127.0.0.1`, and never set it to `any` or a
+  LAN address.
 - To give the Linux agent access, open a reverse SSH tunnel from Windows so the port stays on
   loopback at both ends:
 
   ```powershell
-  ssh -N -R 127.0.0.1:<port>:127.0.0.1:<port> ueagent@<linux-host>
+  ssh -N -R 127.0.0.1:8000:127.0.0.1:8000 ueagent@<linux-host>
   ```
 
 - Never commit a `.mcp.json` that holds tokens or machine-specific paths. Commit a template

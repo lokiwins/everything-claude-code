@@ -147,9 +147,9 @@ pinned engine version before you depend on anything marked Experimental.
 |------|---------|-------|
 | Abilities, stats, talents | GAS | Talents grant abilities or apply `UGameplayEffect`s |
 | Character movement | `UCharacterMovementComponent` | Mover is Experimental. Adopt it only through an ADR |
-| Replication | Classic replication | Iris needs an ADR and a soak test before it's turned on |
+| Replication | Classic replication | Iris is Experimental and opt-in in 5.9. It needs an ADR and a soak test |
 | Enemy AI | StateTree | Use Smart Objects for world interactions |
-| Menus, HUD, inventory, talents UI | Common UI | Gamepad and keyboard routing, input layers |
+| Menus, HUD, inventory, talents UI | Common UI | Beta in 5.9 but widely shipped. Re-test the UI at each hotfix |
 | Modular content | Game Feature plugins | Weapons, enemy sets and modes ship as features |
 | Reference architecture | Lyra sample | Read it for patterns. Don't fork it wholesale |
 
